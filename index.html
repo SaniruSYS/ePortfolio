@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saniru Senanayake - Designer Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Base styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa; /* Off-white background */
+            color: #111827; /* Dark gray text */
+            overflow-x: hidden; /* Prevent horizontal scroll from full-width images */
+        }
+
+        /* Custom class for the glassmorphism navbar */
+        .glass-nav {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(209, 213, 219, 0.3);
+        }
+
+        /* Animation classes for Intersection Observer */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px) scale(0.95) rotate(-2deg); /* Start further down, smaller, and slightly rotated */
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out; /* Slower, smoother transition */
+        }
+
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1) rotate(0deg); /* Animate to normal state */
+        }
+
+        /* Delay classes */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-500 { transition-delay: 500ms; }
+        .delay-700 { transition-delay: 700ms; }
+        .delay-1000 { transition-delay: 1000ms; }
+        
+        /* Smooth scroll for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Class for the background logos */
+        .bg-logo {
+            font-size: 8rem; /* Large size */
+            line-height: 1;
+            color: #e5e7eb; /* Light gray */
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Decorative Background Logo Container -->
+    <!-- Only visible on large screens (lg). z-index 0, behind content. -->
+    <div class="fixed inset-0 z-0 overflow-hidden hidden lg:block" aria-hidden="true">
+        <div class="absolute top-[5%] left-[10%] fade-in delay-500">
+             <i class="fab fa-blender bg-logo -rotate-12"></i>
+        </div>
+        <div class="absolute top-[15%] right-[15%] fade-in delay-700">
+             <i class="fab fa-figma bg-logo rotate-6"></i>
+        </div>
+         <div class="absolute top-[40%] left-[25%] fade-in delay-300">
+             <i class="fab fa-unity bg-logo rotate-3"></i>
+        </div>
+        <div class="absolute bottom-[20%] left-[5%] fade-in delay-1000">
+             <i class="fab fa-adobe bg-logo -rotate-6"></i>
+        </div>
+        <div class="absolute bottom-[10%] right-[10%] fade-in delay-500">
+             <i class="fas fa-gamepad bg-logo rotate-12"></i>
+        </div>
+         <div class="absolute top-[60%] right-[20%] fade-in delay-700">
+             <i class="fab fa-unreal bg-logo -rotate-3"></i>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <nav class="container mx-auto max-w-6xl px-6 py-4 flex justify-between items-center">
+            <!-- Logo/Name -->
+            <a href="index.html" class="text-xl font-bold text-gray-900">Saniru Senanayake</a>
+            
+            <!-- Navigation Links -->
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-900 font-semibold transition-colors duration-300">Home</a>
+                <a href="about.html" class="text-gray-600 hover:text-gray-900 transition-colors duration-300">About</a>
+                <a href="portfolio-grid.html" class="text-gray-600 hover:text-gray-900 transition-colors duration-300">Portfolio</a>
+                <a href="contact.html" class="text-gray-600 hover:text-gray-900 transition-colors duration-300">Contact</a>
+            </div>
+            
+            <!-- CTA Button -->
+            <a href="contact.html" class="hidden md:block bg-gray-900 text-white px-5 py-2 rounded-full font-medium hover:bg-gray-700 shadow-lg shadow-gray-500/20 transition-all duration-300 hover:shadow-xl">
+                Get in Touch
+            </a>
+            
+            <!-- Mobile Menu Button (placeholder) -->
+            <button class="md:hidden text-gray-800">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content (Constrained) -->
+    <!-- z-10 places it above the z-0 background logos -->
+    <main class="container mx-auto max-w-6xl px-6 relative z-10">
+
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex items-center pt-24 md:pt-0">
+            <div class="w-full">
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-tight md:leading-snug mb-6 fade-in">
+                    Hi, I'm Saniru
+                    <br>
+                    <span class="text-gray-500">A Game Developer &</span>
+                    <br>
+                    <span class="text-gray-500">Graphic Designer.</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-600 max-w-3xl mb-10 fade-in delay-100">
+                    I design and build beautiful, responsive, and user-centric digital experiences. Currently based in Piliyandala, Sri Lanka.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 fade-in delay-200">
+                    <a href="portfolio-grid.html" class="bg-gray-900 text-white px-8 py-4 rounded-full text-lg font-medium hover:bg-gray-700 shadow-lg shadow-gray-500/30 transition-all duration-300 hover:shadow-xl flex items-center justify-center gap-2">
+                        View My Work <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="contact.html" class="bg-white text-gray-800 px-8 py-4 rounded-full text-lg font-medium hover:bg-gray-100 border border-gray-200 shadow-sm transition-all duration-300 flex items-center justify-center gap-2">
+                        Contact Me
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main> <!-- End of constrained content -->
+
+    <!-- Full-Width Project Showcase Section -->
+    <!-- z-10 places it above the z-0 background logos -->
+    <section id="work-showcase" class="py-24 md:py-32 relative z-10">
+        <!-- Vertically stacked images (gap classes removed) -->
+        <div class="flex flex-col">
+            
+            <!-- Image 1 -->
+            <a class="block w-full overflow-hidden transform transition-all duration-500 hover:scale-[1.02] group fade-in delay-100">
+                <img src="images/ModuraShop.jpg" 
+                     alt="ECU Final Project"
+                     class="w-full h-auto object-cover"
+                     onerror="this.src='https://placehold.co/1920x1080/6b7280/ffffff?text=Image+Error';">
+            </a>
+
+            <!-- Image 2 -->
+            <a class="block w-full overflow-hidden transform transition-all duration-500 hover:scale-[1.02] group fade-in delay-100">
+                <img src="images/mamayaBrand.jpg" 
+                     alt="Project Mamaya"
+                     class="w-full h-auto object-cover"
+                     onerror="this.src='https://placehold.co/1920x1080/6b7280/ffffff?text=Image+Error';">
+            </a>
+
+            <!-- Image 3 -->
+            <a class="block w-full overflow-hidden transform transition-all duration-500 hover:scale-[1.02] group fade-in delay-100">
+                <img src="images/ModuraBrand.jpg" 
+                     alt="Project Modura"
+                     class="w-full h-auto object-cover"
+                     onerror="this.src='https://placehold.co/1920x1080/6b7280/ffffff?text=Image+Error';">
+            </a>
+
+            <!-- Image 4 -->
+            <a class="block w-full overflow-hidden transform transition-all duration-500 hover:scale-[1.02] group fade-in delay-100">
+                <img src="images/GameDesign.jpg" 
+                     alt="ECU Game Design"
+                     class="w-full h-auto object-cover"
+                     onerror="this.src='https://placehold.co/1920x1080/6b7280/ffffff?text=Image+Error';">
+            </a>
+
+            <!-- Image 5 -->
+            <a class="block w-full overflow-hidden transform transition-all duration-500 hover:scale-[1.02] group fade-in delay-100">
+                <img src="images/3DVisual.jpg" 
+                     alt="3D Visualization Project"
+                     class="w-full h-auto object-cover"
+                     onerror="this.src='https://placehold.co/1920x1080/6b7280/ffffff?text=Image+Error';">
+            </a>
+
+        </div>
+
+        <!-- View All Button (needs container to match hero) -->
+        <div class="container mx-auto max-w-6xl px-6">
+            <div class="text-center mt-16 md:mt-24 fade-in delay-500">
+                <a href="portfolio-grid.html" class="bg-gray-900 text-white px-8 py-4 rounded-full text-lg font-medium hover:bg-gray-700 shadow-lg shadow-gray-500/30 transition-all duration-300 flex items-center justify-center gap-2 max-w-xs mx-auto">
+                    View All Projects <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <!-- z-10 places it above the z-0 background logos -->
+    <footer class="py-16 relative z-10">
+        <div class="container mx-auto max-w-6xl px-6 text-center md:flex md:justify-between items-center">
+            <p class="text-gray-500 mb-4 md:mb-0">
+                &copy; <span id="current-year"></span> Saniru Senanayake. All rights reserved.
+            </p>
+            <!-- Social Media Links -->
+            <div class="flex gap-6 justify-center">
+                <a href="#" class="text-gray-500 hover:text-gray-900 transition-colors duration-300" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in text-xl"></i>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-gray-900 transition-colors duration-300" aria-label="Dribbble">
+                    <i class="fab fa-dribbble text-xl"></i>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-gray-900 transition-colors duration-300" aria-label="GitHub">
+                    <i class="fab fa-github text-xl"></i>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-gray-900 transition-colors duration-300" aria-label="Twitter">
+                    <i class="fab fa-twitter text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+        <script>
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Intersection Observer for scroll animations
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // Optional: unobserve after animation
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all elements with the .fade-in class
+            const targets = document.querySelectorAll('.fade-in');
+            targets.forEach(target => {
+                observer.observe(target);
+            });
+        });
+    </script>
+
+</body>
+</html>
+

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Saniru Senanayake</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Base styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa; /* Off-white background */
+            color: #111827; /* Dark gray text */
+        }
+
+        /* Custom class for the glassmorphism navbar */
+        .glass-nav {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(209, 213, 219, 0.3);
+        }
+
+        /* Animation classes for Intersection Observer */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Delay classes */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        
+        /* Smooth scroll for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <nav class="container mx-auto max-w-6xl px-6 py-4 flex justify-between items-center">
+            <!-- Logo/Name -->
+            <a href="index.html" class="text-xl font-bold text-gray-900">Saniru Senanayake</a>
+            
+            <!-- Navigation Links -->
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-600 hover:text-gray-900 transition-colors duration-300">Home</a>
+                <a href="about.html" class="text-gray-600 hover:text-gray-900 transition-colors duration-300">About</a>
+                <a href="portfolio-grid.html" class="text-gray-900 font-semibold transition-colors duration-300">Portfolio</a>
+                <a href="contact.html" class="text-gray-600 hover:text-gray-900 transition-colors duration-300">Contact</a>
+            </div>
+            
+            <!-- CTA Button -->
+            <a href="contact.html" class="hidden md:block bg-gray-900 text-white px-5 py-2 rounded-full font-medium hover:bg-gray-700 shadow-lg shadow-gray-500/20 transition-all duration-300 hover:shadow-xl">
+                Get in Touch
+            </a>
+            
+            <!-- Mobile Menu Button (placeholder) -->
+            <button class="md:hidden text-gray-800">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto max-w-6xl px-6">
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="py-32 md:py-40">
+            <div class="text-center mb-16">
+                <span class="text-lg font-semibold text-gray-800 fade-in">My Work</span>
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tighter mt-2 fade-in delay-100">
+                    Selected Projects
+                </h2>
+            </div>
+            
+            <!-- Project Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                
+                <!-- Project 1 -->
+                <a href="case-study-ecu-final.html" class="block rounded-3xl overflow-hidden shadow-xl transform transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 group fade-in delay-200">
+                    <div class="w-full h-80 bg-gray-200">
+                        <img src="images/ModuraShop.jpg" 
+                             alt="Industry and Community Final - ECU Screenshot"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                             onerror="this.src='https://placehold.co/600x400/93C5FD/1E3A8A?text=Project+One';">
+                    </div>
+                    <div class="p-8 bg-white">
+                        <h3 class="text-2xl font-bold mb-2 text-gray-900">ECU Industry Final Project</h3>
+                        <p class="text-gray-600 mb-4">Interior/Graphic Designer & Marketing Manager for a clothing shop 3D design, branding, and marketing.</p>
+                        <span class="font-medium text-gray-800">View Case Study &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- Project 2 -->
+                <a href="case-study-mamaya.html" class="block rounded-3xl overflow-hidden shadow-xl transform transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 group fade-in delay-300">
+                    <div class="w-full h-80 bg-gray-200">
+                        <img src="images/mamayaBrand.jpg" 
+                             alt="Project Mamaya Screenshot"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                             onerror="this.src='https://placehold.co/600x400/A5B4FC/312E81?text=Project+Two';">
+                    </div>
+                    <div class="p-8 bg-white">
+                        <h3 class="text-2xl font-bold mb-2 text-gray-900">Project Mamaya</h3>
+                        <p class="text-gray-600 mb-4">Designed a logo and posts for the kids clothing brand "Mamaya" and handled the marketing side of the brand.</p>
+                        <span class="font-medium text-gray-800">View Case Study &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- Project 3 -->
+                <a href="case-study-modura.html" class="block rounded-3xl overflow-hidden shadow-xl transform transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 group fade-in delay-200">
+                    <div class="w-full h-80 bg-gray-200">
+                        <img src="images/ModuraBrand.jpg" 
+                             alt="Project Modura Screenshot"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                             onerror="this.src='https->placehold.co/600x400/FCA5A5/7F1D1D?text=Project+Three';">
+                    </div>
+                    <div class="p-8 bg-white">
+                        <h3 class="text-2xl font-bold mb-2 text-gray-900">Project Modura</h3>
+                        <p class="text-gray-600 mb-4">Designed a logo and posts for the clothing brand "Modura" and handled the marketing side of the brand.</p>
+                        <span class="font-medium text-gray-800">View Case Study &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- Project 4 -->
+                <a href="case-study-ecu-game-design.html" class="block rounded-3xl overflow-hidden shadow-xl transform transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 group fade-in delay-300">
+                    <div class="w-full h-80 bg-gray-200">
+                        <!-- Fixed image src typo -->
+                        <img src="images/GameDesign.jpg" 
+                             alt="Game Design Unit - ECU Screenshot"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                             onerror="this.src='https://placehold.co/600x400/BEF264/3F6212?text=Project+Four';">
+                    </div>
+                    <div class="p-8 bg-white">
+                        <h3 class="text-2xl font-bold mb-2 text-gray-900">Game Design Unit - ECU</h3>
+                        <p class="text-gray-600 mb-4">Managed to create three 2D and 3D games as the assignments for this unit.</p>
+                        <span class="font-medium text-gray-800">View Case Study &rarr;</span>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-16">
+        <div class="container mx-auto max-w-6xl px-6 text-center md:flex md:justify-between items-center">
+            <p class="text-gray-500 mb-4 md:mb-0">
+                &copy; <span id="current-year"></span> Saniru Senanayake. All rights reserved.
+            </p>
+            <!-- Social Media Links -->
+            <div class="flex gap-6 justify-center">
+                <a href="#" class="text-gray-500 hover:text-gray-900 transition-colors duration-300" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in text-xl"></i>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-gray-900 transition-colors duration-300" aria-label="Dribbble">
+                    <i class="fab fa-dribbble text-xl"></i>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-gray-900 transition-colors duration-300" aria-label="GitHub">
+                    <i class="fab fa-github text-xl"></i>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-gray-900 transition-colors duration-300" aria-label="Twitter">
+                    <i class="fab fa-twitter text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Intersection Observer for scroll animations
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // Optional: unobserve after animation
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all elements with the .fade-in class
+            const targets = document.querySelectorAll('.fade-in');
+            targets.forEach(target => {
+                observer.observe(target);
+            });
+        });
+    </script>
+
+</body>
+</html>
+
